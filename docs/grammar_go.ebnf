@@ -1,0 +1,133 @@
+(*
+  Грамматика подмножества Go, реализованного в ctranslator.
+
+  Нотация (см. grammar_c.ebnf для подробностей).
+
+  Особенности Go, существенные для парсера:
+  - Лексер сам вставляет SEMI на границах строк (ASI), и грамматика
+    использует ";" как разделитель верхнего уровня.
+  - Точка с запятой после последнего statement'а в блоке необязательна
+    (ASI её добавит автоматически).
+*)
+
+File              = "package" IDENT ";"
+                    { ImportDecl }
+                    { TopLevelDecl ";" }
+                    EOF .
+
+ImportDecl        = "import" ( ImportSpec | "(" { ImportSpec ";" } ")" ) ";" .
+ImportSpec        = [ IDENT | "." ] STRING .
+
+TopLevelDecl      = FuncDecl | GenDecl .
+
+(* === Declarations === *)
+
+FuncDecl          = "func" IDENT "(" ParamList ")" [ ResultList ] BlockStmt .
+
+ParamList         = [ ParamGroup { "," ParamGroup } ] .
+ParamGroup        = IDENT { "," IDENT } Type
+                  | Type .                       (* безымянный параметр *)
+
+ResultList        = Type
+                  | "(" Type { "," Type } ")" .  (* одно значение в подмножестве *)
+
+GenDecl           = ( "var" | "const" | "type" )
+                    ( Spec | "(" { Spec ";" } ")" ) .
+
+Spec              = ValueSpec | TypeSpec .
+
+ValueSpec         = IdentList [ Type ] [ "=" ExprList ] .
+IdentList         = IDENT { "," IDENT } .
+ExprList          = Expr { "," Expr } .
+
+TypeSpec          = IDENT Type .
+
+(* === Types === *)
+
+Type              = TypeName
+                  | ArrayType
+                  | StructType
+                  | "(" Type ")" .
+
+TypeName          = IDENT [ "." IDENT ] .        (* `fmt.Stringer` и т.д.,
+                                                     out-of-subset *)
+
+ArrayType         = "[" INT "]" Type .            (* фикс. размер *)
+
+StructType        = "struct" "{" { FieldDecl ";" } "}" .
+FieldDecl         = IdentList Type .
+
+(* === Statements === *)
+
+Stmt              = BlockStmt
+                  | DeclStmt
+                  | IfStmt
+                  | ForStmt
+                  | ReturnStmt
+                  | BranchStmt
+                  | AssignStmt
+                  | IncDecStmt
+                  | ExprStmt
+                  | ";"
+                  .
+
+BlockStmt         = "{" { Stmt ";" } "}" .
+DeclStmt          = GenDecl .
+
+IfStmt            = "if" [ SimpleStmt ";" ] Expr BlockStmt
+                    [ "else" ( IfStmt | BlockStmt ) ] .
+
+ForStmt           = "for" ( BlockStmt
+                          | Expr BlockStmt                    (* while-форма *)
+                          | [ SimpleStmt ] ";" [ Expr ] ";" [ SimpleStmt ] BlockStmt
+                          ) .
+
+SimpleStmt        = AssignStmt | IncDecStmt | ExprStmt .
+
+ReturnStmt        = "return" [ ExprList ] .
+BranchStmt        = "break" | "continue" .
+
+AssignStmt        = ExprList AssignOp ExprList .
+AssignOp          = "=" | ":=" | "+=" | "-=" | "*=" | "/=" | "%="
+                  | "&=" | "|=" | "^=" | "<<=" | ">>=" | "&^=" .
+
+IncDecStmt        = Expr ( "++" | "--" ) .
+
+ExprStmt          = Expr .
+
+(* === Expressions === *)
+(*
+  Приоритеты (от низшего к высшему) совпадают с языковым стандартом Go и
+  парсятся через Pratt-style climbing:
+    1.  ||
+    2.  &&
+    3.  ==  !=  <  <=  >  >=
+    4.  +   -   |   ^
+    5.  *   /   %   <<  >>  &  &^
+  Унарные: +, -, !, ^, *  (* и & out-of-subset *)
+*)
+
+Expr              = BinaryExpr .
+
+BinaryExpr        = UnaryExpr { BinOp BinaryExpr } .
+BinOp             = "||" | "&&"
+                  | "==" | "!=" | "<" | "<=" | ">" | ">="
+                  | "+" | "-" | "|" | "^"
+                  | "*" | "/" | "%" | "<<" | ">>" | "&" | "&^" .
+
+UnaryExpr         = UnaryOp UnaryExpr | Postfix .
+UnaryOp           = "+" | "-" | "!" | "^" .
+
+Postfix           = Primary { PostfixOp } .
+PostfixOp         = "(" [ ExprList [ "," ] ] ")"
+                  | "[" Expr "]"
+                  | "." IDENT .
+
+Primary           = IDENT
+                  | INT | FLOAT | STRING | RAW_STRING | CHAR
+                  | "(" Expr ")"
+                  | CompositeLit .
+
+CompositeLit      = ( TypeName | ArrayType | StructType ) "{" [ ElementList [ "," ] ] "}" .
+ElementList       = Element { "," Element } .
+Element           = [ IDENT ":" ] Expr .          (* keyed или positional *)

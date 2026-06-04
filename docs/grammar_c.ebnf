@@ -1,0 +1,127 @@
+(*
+  Грамматика подмножества C, реализованного в ctranslator.
+
+  Нотация EBNF:
+    A     B           — последовательность
+    A | B             — альтернатива
+    [ X ]             — необязательное
+    { X }             — повторение 0..N
+    "foo"             — терминальный токен
+    UPPERCASE         — лексемы (см. internal/token)
+    (* … *)           — комментарий
+
+  Лексические единицы определены в internal/lexer/clexer; здесь — только
+  синтаксис. Препроцессор (#include и др.) пропускается лексером и в
+  грамматике не отражается.
+*)
+
+File              = { TopLevelDecl } EOF .
+
+TopLevelDecl      = Declaration .
+
+Declaration       = [ "typedef" | "static" | "extern" ]
+                    TypeSpec
+                    ( FuncDeclTail | VarDeclarators )
+                    .
+
+FuncDeclTail      = IDENT "(" ParamList ")" ( BlockStmt | ";" ) .
+
+VarDeclarators    = VarDeclarator { "," VarDeclarator } ";" .
+VarDeclarator     = { "*" } IDENT { ArrayDim } [ "=" Initializer ] .
+ArrayDim          = "[" [ INT ] "]" .
+
+ParamList         = "(" ( "void" | [ Param { "," Param } [ "," "..." ] ] ) ")" .
+Param             = TypeSpec { "*" } [ IDENT ] { ArrayDim } .
+
+TypeSpec          = { "const" } TypeKeyword { TypeKeyword } [ StructTag ] .
+
+(*
+  TypeKeyword покрывает: void, char, short, int, long, signed, unsigned,
+  float, double, bool, _Bool, а также любой ранее зарегистрированный
+  typedef-имя (в реализации это IDENT, который парсер распознаёт через
+  таблицу typedef-имён, см. cparser.Parser.typedefs).
+*)
+TypeKeyword       = "void" | "char" | "short" | "int" | "long"
+                  | "signed" | "unsigned" | "float" | "double"
+                  | "bool" | "_Bool"
+                  | IDENT  (* typedef-имя *)
+                  .
+
+StructTag         = "struct" [ IDENT ] [ StructBody ] .
+StructBody        = "{" { FieldDecl } "}" .
+FieldDecl         = TypeSpec VarDeclarator { "," VarDeclarator } ";" .
+
+Initializer       = AssignExpr .   (* `{ … }` initializer'ы намеренно
+                                       сейчас не входят в подмножество *)
+
+(* === Statements === *)
+
+Stmt              = BlockStmt
+                  | IfStmt
+                  | ForStmt
+                  | WhileStmt
+                  | DoWhileStmt
+                  | ReturnStmt
+                  | BranchStmt
+                  | DeclStmt
+                  | ExprStmt
+                  | ";"
+                  .
+
+BlockStmt         = "{" { Stmt } "}" .
+IfStmt            = "if" "(" Expr ")" Stmt [ "else" Stmt ] .
+ForStmt           = "for" "(" ForInit ";" [ Expr ] ";" [ Expr ] ")" Stmt .
+ForInit           = [ Declaration | Expr ] .
+WhileStmt         = "while" "(" Expr ")" Stmt .
+DoWhileStmt       = "do" Stmt "while" "(" Expr ")" ";" .
+ReturnStmt        = "return" [ Expr ] ";" .
+BranchStmt        = ( "break" | "continue" ) ";" .
+DeclStmt          = Declaration .
+ExprStmt          = Expr ";" .
+
+(* === Expressions === *)
+(*
+  Парсер реализует приоритеты через Pratt-style climbing; для понимания
+  достаточно списка уровней (от низшего к высшему):
+    1.  ||
+    2.  &&
+    3.  |
+    4.  ^
+    5.  &
+    6.  ==  !=
+    7.  <   <=  >   >=
+    8.  <<  >>
+    9.  +   -
+   10.  *   /   %
+*)
+
+Expr              = AssignExpr .
+
+AssignExpr        = BinaryExpr [ AssignOp AssignExpr ] .   (* right-assoc *)
+AssignOp          = "=" | "+=" | "-=" | "*=" | "/=" | "%="
+                  | "&=" | "|=" | "^=" | "<<=" | ">>=" .
+
+BinaryExpr        = UnaryExpr { BinOp BinaryExpr } .       (* по приоритетам *)
+BinOp             = "||" | "&&"
+                  | "|" | "^" | "&"
+                  | "==" | "!=" | "<" | "<=" | ">" | ">="
+                  | "<<" | ">>"
+                  | "+" | "-" | "*" | "/" | "%" .
+
+UnaryExpr         = UnaryOp UnaryExpr
+                  | "sizeof" UnaryExpr        (* парсится, но в IR
+                                                  отвергается *)
+                  | "(" TypeSpec { "*" } ")" UnaryExpr   (* cast *)
+                  | Postfix .
+UnaryOp           = "+" | "-" | "!" | "~" | "&" | "*" | "++" | "--" .
+
+Postfix           = Primary { PostfixOp } .
+PostfixOp         = "(" [ Expr { "," Expr } ] ")"          (* вызов *)
+                  | "[" Expr "]"                            (* индексация *)
+                  | "." IDENT                               (* поле *)
+                  | "->" IDENT                              (* поле через ptr *)
+                  | "++" | "--" .
+
+Primary           = IDENT
+                  | INT | FLOAT | CHAR | STRING { STRING }  (* C склеивает *)
+                  | "(" Expr ")" .
