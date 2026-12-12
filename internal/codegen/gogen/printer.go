@@ -7,6 +7,7 @@ package gogen
 
 import (
 	"fmt"
+	"go/format"
 	"io"
 	"sort"
 	"strconv"
@@ -58,7 +59,15 @@ func Generate(w io.Writer, p *ir.Program) error {
 		g.decl(d)
 	}
 
-	_, err := io.WriteString(w, g.buf.String())
+	// Final pass: run the output through go/format so that operator
+	// spacing, alignment and trailing newlines match canonical gofmt
+	// conventions (e.g. tight binding around `*`/`-` when the expression
+	// also contains lower-precedence operators).
+	src := g.buf.String()
+	if formatted, err := format.Source([]byte(src)); err == nil {
+		src = string(formatted)
+	}
+	_, err := io.WriteString(w, src)
 	return err
 }
 

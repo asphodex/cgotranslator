@@ -175,7 +175,11 @@ func TestEmitPrecedence(t *testing.T) {
 	body := &ir.Block{Stmts: []ir.Stmt{&ir.ReturnStmt{Value: expr}}}
 	prog := &ir.Program{Decls: []ir.Decl{&ir.FuncDecl{Name: "f", ReturnType: ir.Int(), Body: body}}}
 	got := emit(t, prog)
-	if !strings.Contains(got, "a + b * c") {
+	// gofmt convention: when an expression mixes precedence levels, the
+	// higher-precedence operator is printed without surrounding spaces.
+	// So `a + b * c` becomes `a + b*c`. Crucially, no parentheses around
+	// `b*c` since `*` binds tighter than `+`.
+	if !strings.Contains(got, "a + b*c") {
 		t.Errorf("missing unparenthesised expression: %s", got)
 	}
 }
