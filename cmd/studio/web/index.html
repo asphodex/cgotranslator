@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ru" translate="no">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="google" content="notranslate" />
+    <title>CTranslator</title>
+    <link rel="icon" href="mark.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="brand"><img src="mark.svg" alt="" />CTranslator</div>
+      <i class="sep"></i>
+      <button id="open" data-icon="folder" title="Открыть файл (Ctrl+O)"><span>Открыть файл</span></button>
+      <input type="file" id="file" accept=".c,.h,.go,.txt" hidden />
+      <div class="popup">
+        <button id="examples" data-icon="book" title="Примеры" aria-expanded="false">
+          <span>Примеры</span><i data-icon="down"></i>
+        </button>
+        <div id="samples" class="menu" hidden></div>
+      </div>
+      <div class="grow"></div>
+      <label class="switch" title="Автотрансляция"
+        ><input aria-label="Автотрансляция" id="auto" type="checkbox" checked /><span
+          >Автотрансляция</span
+        ></label
+      >
+      <button class="primary" data-icon="play" id="run" title="Транслировать (Ctrl+Enter)">
+        Транслировать <kbd>Ctrl ↵</kbd>
+      </button>
+      <i class="sep"></i>
+      <button id="theme" data-icon="moon" title="Сменить тему"></button>
+      <div class="popup">
+        <button id="options" data-icon="gear" title="Настройки" aria-expanded="false"></button>
+        <div class="menu" id="settings" hidden>
+          <strong>Настройки</strong>
+          <label class="switch">Семантический анализ<input id="semantic" type="checkbox" checked /></label>
+          <label
+            >Размер шрифта
+            <select id="font">
+              <option>12</option>
+              <option>13</option>
+              <option selected>14</option>
+              <option>15</option>
+              <option>16</option>
+              <option>18</option>
+              <option>20</option>
+            </select></label
+          >
+          <p>Поддерживаются учебные подмножества C и Go. Код обрабатывается локально и не запускается.</p>
+          <p>
+            Ctrl + Enter — транслировать<br />Ctrl + S — сохранить исходник<br />Esc — выйти из полного экрана
+          </p>
+        </div>
+      </div>
+    </header>
+    <main>
+      <div id="editors">
+        <section id="inputPanel">
+          <div class="bar">
+            <label class="language"
+              ><b></b><span></span><i data-icon="down"></i>
+              <select id="from" aria-label="Исходный язык">
+                <option value="c">C</option>
+                <option value="go">Go</option>
+              </select>
+            </label>
+            <i class="sep"></i><span id="filename" class="filename">main.c</span>
+            <div class="grow"></div>
+            <button id="clear" data-icon="trash" title="Очистить редактор"></button>
+            <button id="copySrc" data-icon="copy" title="Копировать исходник"></button>
+            <button id="saveSrc" data-icon="save" title="Сохранить исходник (Ctrl+S)"></button>
+          </div>
+          <div class="editor" id="input">
+            <pre class="lines"></pre>
+            <div class="surface">
+              <pre class="code" aria-hidden="true"></pre>
+              <textarea
+                wrap="off"
+                autocomplete="off"
+                autocapitalize="off"
+                spellcheck="false"
+                aria-label="Исходный код"
+                placeholder="Введите код или перетащите файл сюда"
+              ></textarea>
+            </div>
+          </div>
+        </section>
+        <button id="swap" title="Перенести результат в исходник и поменять языки" data-icon="swap"></button>
+        <section id="outputPanel">
+          <div class="bar">
+            <label class="language"
+              ><b></b><span></span><i data-icon="down"></i>
+              <select id="to" aria-label="Целевой язык">
+                <option value="c">C</option>
+                <option value="go" selected>Go</option>
+              </select>
+            </label>
+            <i class="sep"></i><span id="resultname" class="filename">main.go</span>
+            <div class="grow"></div>
+            <button id="copyOut" data-icon="copy" title="Копировать результат"></button>
+            <button id="saveOut" data-icon="save" title="Сохранить результат"></button>
+          </div>
+          <div class="editor" id="output">
+            <pre class="lines"></pre>
+            <div class="surface"><pre tabindex="0" class="code" aria-label="Результат трансляции"></pre></div>
+            <div id="message" hidden></div>
+          </div>
+        </section>
+      </div>
+      <div
+        id="resize"
+        title="Изменить высоту редакторов"
+        role="separator"
+        aria-orientation="horizontal"
+        tabindex="0"
+      ></div>
+      <section id="analysis">
+        <div class="bar">
+          <nav>
+            <button data-tab="AST" data-icon="tree" title="Абстрактное синтаксическое дерево">
+              Дерево AST
+            </button>
+            <button data-tab="IR" data-icon="ir" title="Промежуточное представление">Дерево IR</button>
+            <button data-tab="Tokens" data-icon="tokens">Токены <small id="count"></small></button>
+            <button data-tab="Errors" data-icon="alert">Диагностика <small id="errors"></small></button>
+            <button data-tab="Log" data-icon="console">Журнал</button>
+          </nav>
+          <div class="grow"></div>
+          <div id="walk">
+            <button id="prev" data-icon="prev" title="Предыдущий узел"></button>
+            <button id="play" data-icon="play" title="Обойти дерево в глубину"></button>
+            <button id="next" data-icon="next" title="Следующий узел"></button>
+            <i class="sep"></i>
+          </div>
+          <button id="unfold" data-icon="unfold" title="Развернуть все ветви"></button>
+          <button id="view" data-icon="text" title="Текстовый вид"></button>
+          <button id="export" data-icon="save" title="Сохранить текст текущей вкладки"></button>
+          <button id="expand" data-icon="expand" title="На весь экран"></button>
+        </div>
+        <div id="panel">
+          <div id="graph">
+            <div id="canvas"><div id="scene"></div></div>
+            <div id="zoom" class="float">
+              <button id="minus" data-icon="minus" title="Уменьшить"></button
+              ><button id="percent" title="Масштаб 100%">100%</button>
+              <button id="plus" data-icon="plus" title="Увеличить"></button><i class="sep"></i>
+              <button id="fit" data-icon="fit" title="Вписать в окно"></button>
+            </div>
+            <div id="details" class="float" hidden></div>
+          </div>
+          <div id="data" hidden></div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <button id="status" role="status"></button><i class="sep"></i><span id="time"></span>
+      <div class="grow"></div>
+      <span id="position">Стр 1, Стлб 1</span><i class="sep"></i> <span>UTF-8</span><i class="sep"></i
+      ><span id="semState"></span>
+    </footer>
+    <div id="toast" role="status" hidden></div>
+  </body>
+</html>
