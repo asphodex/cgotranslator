@@ -13,6 +13,8 @@ func (p *Parser) parseTopLevelDecl() goast.Decl {
 		return p.parseGenDecl(p.cur.Type)
 	}
 	p.errorf(p.cur.Pos, "expected top-level declaration, got %s", p.cur.Type)
+	// Synchronization may stop immediately at a statement or closing brace.
+	p.advance()
 	p.synchronize()
 	return nil
 }

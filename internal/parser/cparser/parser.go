@@ -119,7 +119,7 @@ func (p *Parser) synchronize() {
 		if p.accept(token.SEMICOLON) {
 			return
 		}
-		if p.cur.Type == token.RBRACE {
+		if p.accept(token.RBRACE) {
 			return
 		}
 		p.advance()
@@ -149,7 +149,7 @@ func (p *Parser) ParseFile() (*cast.File, error) {
 // specifier list (storage class, type qualifier, or type specifier).
 func (p *Parser) isTypeSpecStart() bool {
 	switch p.cur.Type {
-	case token.VOID, token.STRUCT, token.CONST, token.STATIC, token.EXTERN, token.TYPEDEF, token.UNION, token.ENUM:
+	case token.VOID, token.STRUCT, token.CONST, token.STATIC, token.EXTERN, token.TYPEDEF:
 		return true
 	case token.IDENT:
 		return p.typedefs[p.cur.Lexeme]

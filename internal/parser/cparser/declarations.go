@@ -207,6 +207,9 @@ func (p *Parser) parseStructBody(tag string, pos token.Position) *cast.StructDec
 			}
 		}
 		p.expect(token.SEMICOLON)
+		if p.cur.Pos == fpos { // No valid specifier or declarator consumed.
+			p.advance()
+		}
 	}
 	p.expect(token.RBRACE)
 	return s

@@ -168,8 +168,12 @@ func (p *Parser) parseImportDecl(file *goast.File) {
 				p.advance()
 				continue
 			}
+			before := p.cur
 			file.Imports = append(file.Imports, p.parseImportSpec())
 			p.expectSemi()
+			if p.cur.Pos == before.Pos && p.cur.Type == before.Type {
+				p.advance()
+			}
 		}
 		p.expect(token.RPAREN)
 	} else {
