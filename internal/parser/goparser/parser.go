@@ -1,11 +1,11 @@
 package goparser
 
 import (
-	"ctranslator/internal/ast/goast"
-	"ctranslator/internal/errors"
-	"ctranslator/internal/lexer"
-	"ctranslator/internal/lexer/golexer"
-	"ctranslator/internal/token"
+	"cgotranslator/internal/ast/goast"
+	"cgotranslator/internal/errors"
+	"cgotranslator/internal/lexer"
+	"cgotranslator/internal/lexer/golexer"
+	"cgotranslator/internal/token"
 )
 
 // Parser is a recursive-descent parser for the Go subset, with Pratt-style

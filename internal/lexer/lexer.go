@@ -1,6 +1,6 @@
 package lexer
 
-import "ctranslator/internal/token"
+import "cgotranslator/internal/token"
 
 // Lexer is the common interface implemented by both clexer and golexer.
 //

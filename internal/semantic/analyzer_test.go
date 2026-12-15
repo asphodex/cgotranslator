@@ -4,10 +4,10 @@ import (
 	"strings"
 	"testing"
 
-	"ctranslator/internal/parser/cparser"
-	"ctranslator/internal/parser/goparser"
-	"ctranslator/internal/translate/ctoir"
-	"ctranslator/internal/translate/gotoir"
+	"cgotranslator/internal/parser/cparser"
+	"cgotranslator/internal/parser/goparser"
+	"cgotranslator/internal/translate/ctoir"
+	"cgotranslator/internal/translate/gotoir"
 )
 
 func analyzeGo(t *testing.T, src string) error {

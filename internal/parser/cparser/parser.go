@@ -6,12 +6,12 @@
 package cparser
 
 import (
-	"ctranslator/internal/ast/cast"
-	"ctranslator/internal/debug"
-	"ctranslator/internal/errors"
-	"ctranslator/internal/lexer"
-	"ctranslator/internal/lexer/clexer"
-	"ctranslator/internal/token"
+	"cgotranslator/internal/ast/cast"
+	"cgotranslator/internal/debug"
+	"cgotranslator/internal/errors"
+	"cgotranslator/internal/lexer"
+	"cgotranslator/internal/lexer/clexer"
+	"cgotranslator/internal/token"
 )
 
 type Parser struct {

@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"ctranslator/internal/token"
+	"cgotranslator/internal/token"
 )
 
 func TestReporterSimpleError(t *testing.T) {

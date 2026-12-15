@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"ctranslator/internal/ir"
+	"cgotranslator/internal/ir"
 )
 
 func emit(t *testing.T, p *ir.Program) string {

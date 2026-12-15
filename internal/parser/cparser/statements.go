@@ -1,9 +1,9 @@
 package cparser
 
 import (
-	"ctranslator/internal/ast/cast"
-	"ctranslator/internal/debug"
-	"ctranslator/internal/token"
+	"cgotranslator/internal/ast/cast"
+	"cgotranslator/internal/debug"
+	"cgotranslator/internal/token"
 )
 
 func (p *Parser) parseBlock() *cast.BlockStmt {

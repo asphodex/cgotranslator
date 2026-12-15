@@ -4,8 +4,8 @@ import (
 	"strings"
 	"testing"
 
-	"ctranslator/internal/ast/cast"
-	"ctranslator/internal/token"
+	"cgotranslator/internal/ast/cast"
+	"cgotranslator/internal/token"
 )
 
 func parseOK(t *testing.T, src string) *cast.File {

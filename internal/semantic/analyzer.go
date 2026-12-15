@@ -15,10 +15,10 @@
 package semantic
 
 import (
-	"ctranslator/internal/debug"
-	"ctranslator/internal/errors"
-	"ctranslator/internal/ir"
-	"ctranslator/internal/token"
+	"cgotranslator/internal/debug"
+	"cgotranslator/internal/errors"
+	"cgotranslator/internal/ir"
+	"cgotranslator/internal/token"
 )
 
 // Analyze runs the semantic pass on prog, mutating it in place. The returned

@@ -13,11 +13,11 @@
 package ctoir
 
 import (
-	"ctranslator/internal/ast/cast"
-	"ctranslator/internal/debug"
-	"ctranslator/internal/errors"
-	"ctranslator/internal/ir"
-	"ctranslator/internal/token"
+	"cgotranslator/internal/ast/cast"
+	"cgotranslator/internal/debug"
+	"cgotranslator/internal/errors"
+	"cgotranslator/internal/ir"
+	"cgotranslator/internal/token"
 )
 
 // Translate converts a cast.File into an ir.Program. Errors are accumulated;

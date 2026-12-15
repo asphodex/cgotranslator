@@ -12,7 +12,7 @@ import (
 	"strconv"
 	"strings"
 
-	"ctranslator/internal/ir"
+	"cgotranslator/internal/ir"
 )
 
 // Generate emits a complete C translation unit (with required #includes) for

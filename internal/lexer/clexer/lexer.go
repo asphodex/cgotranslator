@@ -12,9 +12,9 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	"ctranslator/internal/debug"
-	"ctranslator/internal/errors"
-	"ctranslator/internal/token"
+	"cgotranslator/internal/debug"
+	"cgotranslator/internal/errors"
+	"cgotranslator/internal/token"
 )
 
 type Lexer struct {

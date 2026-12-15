@@ -13,7 +13,7 @@ import (
 	"strconv"
 	"strings"
 
-	"ctranslator/internal/ir"
+	"cgotranslator/internal/ir"
 )
 
 // Generate writes a complete Go file (package + imports + decls) for the

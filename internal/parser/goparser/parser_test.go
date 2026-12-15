@@ -3,8 +3,8 @@ package goparser
 import (
 	"testing"
 
-	"ctranslator/internal/ast/goast"
-	"ctranslator/internal/token"
+	"cgotranslator/internal/ast/goast"
+	"cgotranslator/internal/token"
 )
 
 func parseOK(t *testing.T, src string) *goast.File {

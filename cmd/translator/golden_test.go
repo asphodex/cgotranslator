@@ -18,14 +18,14 @@ import (
 	"path/filepath"
 	"testing"
 
-	"ctranslator/internal/codegen/cgen"
-	"ctranslator/internal/codegen/gogen"
-	"ctranslator/internal/ir"
-	"ctranslator/internal/parser/cparser"
-	"ctranslator/internal/parser/goparser"
-	"ctranslator/internal/semantic"
-	"ctranslator/internal/translate/ctoir"
-	"ctranslator/internal/translate/gotoir"
+	"cgotranslator/internal/codegen/cgen"
+	"cgotranslator/internal/codegen/gogen"
+	"cgotranslator/internal/ir"
+	"cgotranslator/internal/parser/cparser"
+	"cgotranslator/internal/parser/goparser"
+	"cgotranslator/internal/semantic"
+	"cgotranslator/internal/translate/ctoir"
+	"cgotranslator/internal/translate/gotoir"
 )
 
 func TestGoldenGo2C(t *testing.T) {

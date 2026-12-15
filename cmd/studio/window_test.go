@@ -12,7 +12,7 @@ import (
 
 // Simulate a launcher without touching the developer's desktop.
 func TestWindowLauncher(t *testing.T) {
-	switch os.Getenv("CTRANSLATOR_TEST_LAUNCHER") {
+	switch os.Getenv("CGOTRANSLATOR_TEST_LAUNCHER") {
 	case "error":
 		os.Exit(1)
 	case "ok":
@@ -32,7 +32,7 @@ func TestWindowLauncher(t *testing.T) {
 			var cmd *exec.Cmd
 			if tc.launcher != "" {
 				cmd = exec.Command(os.Args[0], "-test.run=^TestWindowLauncher$")
-				cmd.Env = append(os.Environ(), "CTRANSLATOR_TEST_LAUNCHER="+tc.launcher)
+				cmd.Env = append(os.Environ(), "CGOTRANSLATOR_TEST_LAUNCHER="+tc.launcher)
 			}
 			ready := make(chan struct{}, 1)
 			if tc.connect {
@@ -60,7 +60,7 @@ func TestWindowProfile(t *testing.T) {
 		t.Fatal(err)
 	}
 	cmd := appWindow(url)
-	if cmd == nil || !slices.Contains(cmd.Args, "--app="+url) || !slices.Contains(cmd.Args, "--user-data-dir="+filepath.Join(dir, "CTranslator", "chromium")) {
+	if cmd == nil || !slices.Contains(cmd.Args, "--app="+url) || !slices.Contains(cmd.Args, "--user-data-dir="+filepath.Join(dir, "CGoTranslator", "chromium")) {
 		t.Fatalf("incorrect app mode or profile: %v", cmd)
 	}
 }

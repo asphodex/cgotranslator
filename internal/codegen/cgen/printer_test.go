@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"ctranslator/internal/ir"
+	"cgotranslator/internal/ir"
 )
 
 // emit is a tiny helper: run Generate on a Program and return the resulting

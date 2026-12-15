@@ -40,10 +40,10 @@ func appWindow(url string) *exec.Cmd {
 			continue
 		}
 		// Keep the translator separate from personal browser windows and profiles.
-		profile := filepath.Join(cache, "CTranslator", filepath.Base(path))
+		profile := filepath.Join(cache, "CGoTranslator", filepath.Base(path))
 		return exec.Command(path, "--app="+url, "--user-data-dir="+profile,
 			"--no-first-run", "--no-default-browser-check", "--disable-background-mode",
-			"--window-size=1360,880", "--class=CTranslator")
+			"--window-size=1360,880", "--class=CGoTranslator")
 	}
 	return nil
 }

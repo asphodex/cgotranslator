@@ -5,7 +5,7 @@
 // translator collapses it to an IR Type.
 package cast
 
-import "ctranslator/internal/token"
+import "cgotranslator/internal/token"
 
 type Node interface {
 	Pos() token.Position

@@ -6,8 +6,8 @@ import (
 	"unicode"
 	"unicode/utf8"
 
-	"ctranslator/internal/errors"
-	"ctranslator/internal/token"
+	"cgotranslator/internal/errors"
+	"cgotranslator/internal/token"
 )
 
 // Lexer turns Go source bytes into tokens, performing Go's automatic

@@ -1,8 +1,8 @@
 package goparser
 
 import (
-	"ctranslator/internal/ast/goast"
-	"ctranslator/internal/token"
+	"cgotranslator/internal/ast/goast"
+	"cgotranslator/internal/token"
 )
 
 // parseExpr parses an expression with full operator precedence.

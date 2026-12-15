@@ -1,7 +1,7 @@
 package semantic
 
 import (
-	"ctranslator/internal/ir"
+	"cgotranslator/internal/ir"
 )
 
 // checkBlock walks a block in a fresh scope so locals don't leak out.

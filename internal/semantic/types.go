@@ -1,8 +1,8 @@
 package semantic
 
 import (
-	"ctranslator/internal/ir"
-	"ctranslator/internal/token"
+	"cgotranslator/internal/ir"
+	"cgotranslator/internal/token"
 )
 
 // resolveType walks an IR type and replaces any NamedType whose Underlying

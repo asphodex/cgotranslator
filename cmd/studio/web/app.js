@@ -246,7 +246,7 @@ async function run() {
     if (!current.signal.aborted)
       display({
         Errors: [
-          { Message: e instanceof TypeError ? 'Нет соединения. Перезапустите CTranslator.' : e.message },
+          { Message: e instanceof TypeError ? 'Нет соединения. Перезапустите CGoTranslator.' : e.message },
         ],
       });
   }

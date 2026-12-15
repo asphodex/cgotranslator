@@ -5,10 +5,10 @@ FLAGS = -trimpath -buildvcs=false
 all: linux windows
 
 linux:
-	CGO_ENABLED=0 GOOS=linux GOARCH=amd64 $(GO) build $(FLAGS) -ldflags="-s -w" -o dist/CTranslator-linux-x64 ./cmd/studio
+	CGO_ENABLED=0 GOOS=linux GOARCH=amd64 $(GO) build $(FLAGS) -ldflags="-s -w" -o dist/CGoTranslator-linux-x64 ./cmd/studio
 
 windows:
-	CGO_ENABLED=0 GOOS=windows GOARCH=amd64 $(GO) build $(FLAGS) -ldflags="-s -w -H=windowsgui" -o dist/CTranslator-windows-x64.exe ./cmd/studio
+	CGO_ENABLED=0 GOOS=windows GOARCH=amd64 $(GO) build $(FLAGS) -ldflags="-s -w -H=windowsgui" -o dist/CGoTranslator-windows-x64.exe ./cmd/studio
 
 test:
 	$(GO) test ./...

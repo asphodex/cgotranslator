@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"strings"
 
-	"ctranslator/internal/token"
+	"cgotranslator/internal/token"
 )
 
 type Phase string

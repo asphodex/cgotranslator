@@ -33,12 +33,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
-          files=(CTranslator-linux-x64 CTranslator-windows-x64.exe)
+          files=(CGoTranslator-linux-x64 CGoTranslator-windows-x64.exe)
           sha256sum "${files[@]}" > SHA256SUMS
           if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
             gh release upload "$GITHUB_REF_NAME" "${files[@]}" SHA256SUMS --clobber
           else
             gh release create "$GITHUB_REF_NAME" "${files[@]}" SHA256SUMS \
-              --verify-tag --title "CTranslator $GITHUB_REF_NAME" \
-              --notes 'Сборки для Windows x64 и Linux x64. В Linux после скачивания выполните `chmod +x CTranslator-linux-x64`, затем `./CTranslator-linux-x64`.'
+              --verify-tag --title "CGoTranslator $GITHUB_REF_NAME" \
+              --notes 'Сборки для Windows x64 и Linux x64. В Linux после скачивания выполните `chmod +x CGoTranslator-linux-x64`, затем `./CGoTranslator-linux-x64`.'
           fi

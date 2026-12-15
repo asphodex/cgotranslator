@@ -1,6 +1,6 @@
 package clexer
 
-import "ctranslator/internal/token"
+import "cgotranslator/internal/token"
 
 // keywords lists every C reserved word the subset recognises. Type names
 // (int / float / double / char / bool / short / long / signed / unsigned) are

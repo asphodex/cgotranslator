@@ -1,26 +1,26 @@
-# CTranslator
+# CGoTranslator
 
 Локальный транслятор учебных подмножеств C и Go с графическим интерфейсом и командной строкой. Поддерживает C → Go, Go → C, C → C и Go → Go.
 
-![Окно CTranslator с исходником C, результатом на Go и интерактивным деревом AST](docs/ctranslator.png)
+![Окно CGoTranslator с исходником C, результатом на Go и интерактивным деревом AST](docs/cgotranslator.png)
 
 ## Скачать и запустить
 
-- [Windows x64](https://github.com/asphodex/ctranslator/releases/latest/download/CTranslator-windows-x64.exe) — откройте скачанный EXE-файл.
-- [Linux x64](https://github.com/asphodex/ctranslator/releases/latest/download/CTranslator-linux-x64) — в каталоге со скачанным файлом выполните
+- [Windows x64](https://github.com/asphodex/cgotranslator/releases/latest/download/CGoTranslator-windows-x64.exe) — откройте скачанный EXE-файл.
+- [Linux x64](https://github.com/asphodex/cgotranslator/releases/latest/download/CGoTranslator-linux-x64) — в каталоге со скачанным файлом выполните
 
 ```sh
-chmod +x CTranslator-linux-x64
-./CTranslator-linux-x64
+chmod +x CGoTranslator-linux-x64
+./CGoTranslator-linux-x64
 ```
 
-[Все версии и контрольные суммы SHA-256](https://github.com/asphodex/ctranslator/releases)
+[Все версии и контрольные суммы SHA-256](https://github.com/asphodex/cgotranslator/releases)
 
-По умолчанию CTranslator открывается в отдельном окне без вкладок и адресной строки. В Linux приложение сначала ищет Chrome или Chromium, в Windows — Edge или Chrome. Для этого окна используется отдельный профиль в каталоге кеша пользователя. Личные вкладки и настройки браузера остаются в вашем основном профиле.
+По умолчанию CGoTranslator открывается в отдельном окне без вкладок и адресной строки. В Linux приложение сначала ищет Chrome или Chromium, в Windows — Edge или Chrome. Для этого окна используется отдельный профиль в каталоге кеша пользователя. Личные вкладки и настройки браузера остаются в вашем основном профиле.
 
-Если совместимый браузер не найден, окно не запускается или интерфейс не подключился за 10 секунд, CTranslator откроется в обычной вкладке браузера по умолчанию. Флаг `-browser` позволяет сразу открыть обычную вкладку.
+Если совместимый браузер не найден, окно не запускается или интерфейс не подключился за 10 секунд, CGoTranslator откроется в обычной вкладке браузера по умолчанию. Флаг `-browser` позволяет сразу открыть обычную вкладку.
 
-После закрытия последнего окна или вкладки локальный сервер завершает работу примерно через 3 секунды. В Linux можно запустить `./CTranslator-linux-x64 -no-browser` и перейти по выведенному адресу вручную. В этом режиме остановите приложение через Ctrl+C.
+После закрытия последнего окна или вкладки локальный сервер завершает работу примерно через 3 секунды. В Linux можно запустить `./CGoTranslator-linux-x64 -no-browser` и перейти по выведенному адресу вручную. В этом режиме остановите приложение через Ctrl+C.
 
 Для работы нужен современный браузер. Интернет и установленный Go для запуска не нужны. Сервер слушает только `127.0.0.1` на свободном порту. Введённый код обрабатывается локально, приложение не компилирует и не запускает его.
 

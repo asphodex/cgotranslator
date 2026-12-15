@@ -3,10 +3,10 @@ package gotoir
 import (
 	"strconv"
 
-	"ctranslator/internal/ast/goast"
-	"ctranslator/internal/errors"
-	"ctranslator/internal/ir"
-	"ctranslator/internal/token"
+	"cgotranslator/internal/ast/goast"
+	"cgotranslator/internal/errors"
+	"cgotranslator/internal/ir"
+	"cgotranslator/internal/token"
 )
 
 // Translate converts a parsed Go AST file into IR. Errors found along the way

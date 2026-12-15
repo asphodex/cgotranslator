@@ -6,7 +6,7 @@ import (
 	"strconv"
 	"strings"
 
-	"ctranslator/internal/token"
+	"cgotranslator/internal/token"
 )
 
 // Dump prints a human-readable, indented tree of a parsed C AST. Format is

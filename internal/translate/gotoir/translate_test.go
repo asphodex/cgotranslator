@@ -3,8 +3,8 @@ package gotoir
 import (
 	"testing"
 
-	"ctranslator/internal/ir"
-	"ctranslator/internal/parser/goparser"
+	"cgotranslator/internal/ir"
+	"cgotranslator/internal/parser/goparser"
 )
 
 func translate(t *testing.T, src string) *ir.Program {

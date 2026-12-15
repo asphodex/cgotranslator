@@ -1,6 +1,6 @@
 package golexer
 
-import "ctranslator/internal/token"
+import "cgotranslator/internal/token"
 
 var keywords = map[string]token.TokenType{
 	"break":       token.BREAK,

@@ -1,3 +1,3 @@
-module ctranslator
+module cgotranslator
 
 go 1.22

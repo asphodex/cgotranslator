@@ -1,6 +1,6 @@
 package ir
 
-import "ctranslator/internal/token"
+import "cgotranslator/internal/token"
 
 // Node is the root interface for every IR construct.
 type Node interface {

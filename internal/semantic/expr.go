@@ -1,7 +1,7 @@
 package semantic
 
 import (
-	"ctranslator/internal/ir"
+	"cgotranslator/internal/ir"
 )
 
 // checkExpr walks an expression, filling in its Type field. Identifiers are

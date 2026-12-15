@@ -3,7 +3,7 @@ package golexer
 import (
 	"testing"
 
-	"ctranslator/internal/token"
+	"cgotranslator/internal/token"
 )
 
 type tok struct {

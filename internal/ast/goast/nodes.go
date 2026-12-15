@@ -1,6 +1,6 @@
 package goast
 
-import "ctranslator/internal/token"
+import "cgotranslator/internal/token"
 
 type Node interface {
 	Pos() token.Position
