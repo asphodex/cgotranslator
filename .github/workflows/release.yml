@@ -1,0 +1,44 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v[0-9]+.[0-9]+.[0-9]+'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6
+        with:
+          go-version: '1.26.x'
+          cache: false
+
+      - name: Test and build Linux and Windows x64
+        run: |
+          make test
+          go vet ./...
+          make all
+
+      - name: Publish binaries and checksums
+        working-directory: dist
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          files=(CTranslator-linux-x64 CTranslator-windows-x64.exe)
+          sha256sum "${files[@]}" > SHA256SUMS
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" "${files[@]}" SHA256SUMS --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" "${files[@]}" SHA256SUMS \
+              --verify-tag --title "CTranslator $GITHUB_REF_NAME" \
+              --notes 'Сборки для Windows x64 и Linux x64. В Linux после скачивания выполните `chmod +x CTranslator-linux-x64`, затем `./CTranslator-linux-x64`.'
+          fi
